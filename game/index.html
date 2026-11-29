@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar">
+    <div class="brand">TUMBLEWORKS <span>physics sandbox</span></div>
+    <div class="tools" role="toolbar" aria-label="Build tools">
+      <button class="tool active" data-tool="ball" title="Spawn a bouncy ball (B)">&#9679; Ball</button>
+      <button class="tool" data-tool="box" title="Spawn a steel crate (X)">&#9632; Crate</button>
+      <button class="tool" data-tool="plank" title="Drag to place a wooden plank (P)">&#9644; Plank</button>
+      <button class="tool" data-tool="wrecker" title="Hang a wrecking ball from the crane (W)">&#9876; Wrecker</button>
+      <button class="tool danger" data-tool="delete" title="Click a part to remove it (D)">&#10005; Delete</button>
+    </div>
+    <div class="actions">
+      <button id="btn-test" title="Swing the wrecking ball into your build (T)">&#9889; Smash test</button>
+      <button id="btn-pause" title="Pause the simulation (Space)">&#10074;&#10074; Pause</button>
+      <button id="btn-gravity" title="Toggle gravity (G)">&#8595; Gravity: on</button>
+      <button id="btn-clear" title="Clear all parts (C)">&#8635; Clear</button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="1280" height="800" aria-label="Tumbleworks physics sandbox: build with balls, crates and planks, then smash-test your structure"></canvas>
+    <div id="hud">
+      <div class="hud-card"><span class="hud-label">Tower height</span><span id="hud-height">0.0 m</span></div>
+      <div class="hud-card"><span class="hud-label">Parts</span><span id="hud-parts">0</span></div>
+      <div class="hud-card"><span class="hud-label">Goal</span><span id="hud-goal">Reach the gold flag</span></div>
+      <div class="hud-card"><span class="hud-label">Status</span><span id="hud-status">Building</span></div>
+    </div>
+    <div id="hint">Click to spawn &middot; drag with Plank to set length &amp; angle &middot; drag a part to throw it &middot; keys: B ball, X crate, P plank, W wrecker, D delete, Space pause, G gravity, T smash test</div>
+  </div>
+</div>
+<script src="physics.js"></script>
+<script src="audio.js"></script>
+<script src="renderer.js"></script>
+<script src="toolbar.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
